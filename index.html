@@ -4,6 +4,19 @@
 *{box-sizing:border-box}body{margin:0;color:#29243c;font:15px 'Segoe UI',sans-serif;background:#eeedf5}button,input,textarea,select{font:inherit;color:inherit;border:0;background:transparent}button,select{cursor:pointer;background:white;border-radius:10px;padding:10px 13px;transition:.18s}button:hover,button.active{background:#ebe6ff;color:#593bd2}button:active{transform:scale(.96)}header,nav,footer,.row{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid #dedce7;height:74px;padding:0 3vw}b{font-size:25px;letter-spacing:-1.4px}header svg{background:#6042d6;border-radius:12px;padding:6px}small,footer{color:#68627c;font-size:13px}header small{margin-left:auto}.primary{background:#6042d6;color:white;font-weight:600}.primary:hover{background:#4d30bd;color:white}main{display:grid;grid-template-columns:265px 1fr;min-height:calc(100vh - 74px)}aside{background:#faf9fe;padding:28px 18px;border-right:1px solid #dedce7}aside .primary{width:100%;padding:14px}h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;margin:32px 8px 16px}#list button{display:block;width:100%;text-align:left;padding:16px;margin-bottom:10px;border:1px solid #e5e3ef;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list button.active{border-color:#a793f8}#list small{display:block;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}section{padding:24px 3vw;min-width:0;background:radial-gradient(#dad7e6 .8px,transparent .9px) 0 0/16px 16px}article{max-width:870px;margin:auto}nav{padding:8px;flex-wrap:wrap;background:white;border-radius:16px;box-shadow:0 2px 8px #29243c0c;gap:4px}nav button{font-weight:600}select{background:#f6f5fa;max-width:125px}#ink{padding:1px;width:30px;height:32px;cursor:pointer}#sheet{margin:24px auto 15px;background:#fffdf6;border-radius:8px;box-shadow:0 10px 30px #42347b11,0 2px 4px #362b6614;width:870px;height:560px;padding:38px 54px;position:relative}#sheet input{font: bold 40px Georgia;width:100%;letter-spacing:-1.3px}textarea{display:block;width:100%;height:390px;margin-top:20px;resize:none;padding:0;background:repeating-linear-gradient(transparent 0 38px,#79739d32 38px 39px);line-height:39px}#art{position:absolute;inset:0;pointer-events:none;touch-action:none}#art text{cursor:move;pointer-events:auto;font:58px 'Segoe UI Emoji';filter:drop-shadow(0 3px 2px #463a5430)}#palette{margin-top:12px;border-radius:14px;background:white;padding:8px}#palette button{font-size:24px}footer{flex-wrap:wrap}footer .row{margin-left:auto}.dot{border-radius:100%;width:23px;height:23px;padding:0;border:1px solid #0002}.dot.selected{outline:2px solid #7254ec;outline-offset:2px}#del{color:#91374a;font-size:13px}#undo:disabled{opacity:.4}#tip{max-width:60%}
 @media(max-width:950px){main{display:block}aside{display:flex;gap:10px;padding:12px}aside .primary{width:auto;white-space:nowrap}#list{display:flex;gap:6px;overflow:auto}#list button{margin:0;width:auto;max-width:175px;flex-shrink:0;padding:10px}h3,#list small{display:none}section{padding:14px}header small{font-size:11px}header{gap:6px;flex-wrap:wrap;height:auto;padding:10px}header small{order:4;width:100%}#ui{width:88px;margin-left:auto}#printNote{padding:4px;font-size:12px}nav button,select{padding:8px}#tip{max-width:100%}footer .row{margin:0}#sheet{margin-top:36px}}
 @media print{header,aside,nav,footer,#palette{display:none!important}main,section{display:block;padding:0;background:white}#sheet{zoom:.8!important;box-shadow:none;print-color-adjust:exact}}
+
+#media{margin:12px 0;display:flex;gap:10px;flex-wrap:wrap}
+#media figure{margin:0;padding:10px;background:white;border-radius:14px;max-width:100%}
+#media img{display:block;width:210px;max-width:100%;height:132px;object-fit:contain;cursor:zoom-in}
+#media audio{display:block;max-width:100%}
+#media button{font-size:13px;color:#91374a}
+dialog{max-width:min(94vw,460px);border:0;border-radius:20px;padding:24px;color:inherit;box-shadow:0 14px 70px #251b4730}
+dialog::backdrop{background:#29243c77}
+dialog h2{margin-top:0}dialog p{line-height:1.6}#preview{max-width:90vw}#preview img{max-width:80vw;max-height:75vh;display:block}
+#extras{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#extras button{font-size:14px;font-weight:600}
+#extras .primary{margin-left:auto}
+@media print{#extras,#media button{display:none}#media{break-inside:avoid}}
 </style>
 <header><svg width="38" height="38" viewBox="0 0 32 32"><path d="M3 23 Q14 -3 16 6 T9 25 Q5 29 21 14 T19 23 Q17 29 29 21" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><b>Rabisco</b><small id="status">Neste navegador</small><select id="ui" aria-label="Fonte do aplicativo" title="Fonte do aplicativo"><option value="Segoe UI">Interface</option><option>Verdana</option><option>Georgia</option><option>Arial</option></select><button id="printNote">Imprimir ↗</button></header>
 <main><aside><button class="primary" id="add">＋ Nova nota</button><h3>Meu caderno</h3><div id="list"></div></aside>
@@ -11,9 +24,12 @@
 <select id="font" aria-label="Fonte da nota"><option value="Georgia">Georgia</option><option>Arial</option><option>Comic Sans MS</option><option>Courier New</option><option>Verdana</option></select>
 <select id="size" aria-label="Tamanho da letra"><option>18</option><option>22</option><option>26</option><option>30</option></select>
 <input type="color" id="ink" aria-label="Cor da caneta ou do texto"><button id="undo" title="Desfazer último desenho ou adesivo">↶ Desfazer</button><button id="del">Excluir</button></nav>
+<div id="extras"><button id="photo">＋ Foto</button><button id="music">＋ Áudio</button><button id="import">Abrir nota recebida</button><button class="primary" id="share">Compartilhar ↗</button></div>
+<input hidden type="file" id="file"><dialog id="popup"><h2 id="headline"></h2><p id="info"></p><div id="options"></div><button onclick="this.parentElement.close()">Fechar</button></dialog>
+<dialog id="preview"><img alt="Foto anexada"><button onclick="this.parentElement.close()">Fechar</button></dialog>
 <div id="palette" hidden></div>
 <div id="sheet"><input id="title" maxlength="56" placeholder="Título da nota" aria-label="Título"><textarea id="body" placeholder="Comece a escrever…" aria-label="Texto da nota"></textarea><svg id="art" viewBox="0 0 870 560" width="870" height="560"></svg></div>
-<footer><span id="tip"></span><div class="row" id="paper">Papel　</div></footer>
+<footer><span id="tip"></span><div class="row" id="paper">Papel　</div></footer><div id="media"></div>
 </article></section></main>
 <script>
 const $=id=>document.getElementById(id),colors=['#fffdf6','#ffffff','#eee9ff','#ffe6e5','#dff7ee','#e0efff'],key='rabisco.v1'
@@ -22,14 +38,14 @@ let notes=[blank('Ideias para o fim de semana','Sábado, sem despertador\n\n□ 
 notes[0].marks=[{d:'M55 90 Q236 78 470 92 Q270 86 143 96',c:'#b89aff'},{d:'M457 327 Q530 356 603 294 M576 301 L607 291 L599 321',c:'#7249cf'},{d:'M643 229 Q634 203 658 203 L744 203 Q740 279 692 277 Q656 277 643 229 M744 212 C803 183 775 263 735 248 M618 282 Q685 294 770 280 M669 182 C652 156 693 158 675 128 M704 182 C687 156 726 159 710 135',c:'#6748cc'},{x:737,y:85,t:'☀️'},{x:109,y:457,t:'🌷'},{x:182,y:456,t:'🍋'},{x:700,y:375,t:'✨'}]
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.length)notes=saved}catch{}
 let n=notes[0],mode='write',drag=null,penColor='#6748cc'
-function save(){try{localStorage.setItem(key,JSON.stringify(notes));$('status').textContent='✓ Salvo neste navegador'}catch{$('status').textContent='Não salvo • armazenamento indisponível'}}
+function save(){try{localStorage.setItem(key,JSON.stringify(notes));$('status').textContent='✓ Salvo neste navegador';return true}catch{$('status').textContent='Não salvo • armazenamento indisponível'}}
 function button(text,parent,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;$(parent).append(b);return b}
 function list(){$('list').replaceChildren();for(const note of notes){let b=button(note.title||'Sem título','list',()=>{n=note;render()});b.classList.toggle('active',n===note);let s=document.createElement('small');s.textContent=note.body.split('\n')[0]||'Nota sem texto';b.append(s)}}
 function node(mark){let a=document.createElementNS('http://www.w3.org/2000/svg',mark.t?'text':'path');if(mark.t){a.textContent=mark.t;a.setAttribute('x',mark.x);a.setAttribute('y',mark.y);a.onpointerdown=e=>{e.stopPropagation();start(e,mark)}}else{for(let [k,v] of Object.entries({d:mark.d,stroke:mark.c,fill:'none','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}))a.setAttribute(k,v)}$('art').append(a)}
 function paint(){$('art').replaceChildren();n.marks.forEach(node);$('undo').disabled=!n.marks.length}
 function style(){$('body').style.fontFamily=$('title').style.fontFamily=n.font;$('body').style.fontSize=n.size+'px';$('body').style.color=$('title').style.color=n.ink;$('sheet').style.background=n.paper;[...$('paper').children].forEach((b,i)=>b.classList.toggle('selected',colors[i]===n.paper))}
 function tools(m){mode=m;for(let id of ['write','pen','stick'])$(id).classList.toggle('active',id===m);$('palette').hidden=m!=='stick';$('art').style.pointerEvents=m==='pen'?'auto':'none';$('art').style.cursor=m==='pen'?'crosshair':'default';$('ink').value=m==='pen'?penColor:n.ink;$('tip').textContent=m==='pen'?'Desenhe no papel. Use Texto para voltar a escrever.':m==='stick'?'Escolha um adesivo e arraste para posicionar.':'Clique para escrever ou arraste os adesivos.'}
-function render(){for(let id of ['title','body','font','size'])$(id).value=n[id];list();style();paint();tools('write')}
+function render(){for(let id of ['title','body','font','size'])$(id).value=n[id];list();style();paint();tools('write');showMedia()}
 function pos(e){let r=$('art').getBoundingClientRect();return [(e.clientX-r.left)*870/r.width,(e.clientY-r.top)*560/r.height].map(Math.round)}
 function start(e,mark){if(drag)return;let [x,y]=pos(e);$('art').setPointerCapture(e.pointerId);if(!mark){mark={d:'M'+x+' '+y+'l.1 0',c:penColor};n.marks.push(mark);node(mark)}drag={mark,x,y,id:e.pointerId,ox:mark.x,oy:mark.y}}
 $('art').onpointerdown=e=>{if(mode==='pen')start(e)}
@@ -41,8 +57,102 @@ for(let c of colors){let b=button('','paper',()=>{n.paper=c;style();save()});b.c
 for(let t of ['🌷','✨','☀️','💜','🍋','☕','🌈','🌙','🎨','🎧','🐾','📌','✅','⭐'])button(t,'palette',()=>{n.marks.push({t,x:340+n.marks.length%5*60,y:280});paint();save()})
 $('add').onclick=()=>{n=blank();notes.unshift(n);render();save();$('title').focus()}
 $('undo').onclick=()=>{n.marks.pop();paint();save()}
-$('del').onclick=()=>{if(confirm('Excluir esta nota e seus desenhos?')){notes.splice(notes.indexOf(n),1);if(!notes.length)notes.push(blank());n=notes[0];render();save()}}
+$('del').onclick=()=>{if(confirm('Excluir esta nota e seus desenhos?')){let old=n.files||[];notes.splice(notes.indexOf(n),1);if(!notes.length)notes.push(blank());n=notes[0];render();if(save())old.forEach(f=>dbOp("delete",f.id).catch(()=>{}))}}
 $('printNote').onclick=()=>window.print()
 function fit(){$('sheet').style.zoom=Math.min(1,document.querySelector('article').clientWidth/870)}
-function ui(){document.body.style.fontFamily=$('ui').value;fit()}try{$("ui").value=localStorage.getItem("rabisco.ui")||"Segoe UI"}catch{}$("ui").onchange=()=>{ui();try{localStorage.setItem("rabisco.ui",$("ui").value)}catch{}};ui();window.onresize=fit;render();fit()
+function ui(){document.body.style.fontFamily=$('ui').value;fit()}try{$("ui").value=localStorage.getItem("rabisco.ui")||"Segoe UI"}catch{}$("ui").onchange=()=>{ui();try{localStorage.setItem("rabisco.ui",$("ui").value)}catch{}};ui();window.onresize=fit;fit()
+const LIMIT=12*1024*1024
+const mime=/^(image\/(png|jpeg|webp|gif)|audio\/(mpeg|wav|x-wav|aac|mp4|ogg|flac|x-m4a|webm))$/
+let db,urls=[],revision=0
+async function dbOp(action,id,data){
+ if(!db)db=await new Promise((ok,no)=>{const r=indexedDB.open('rabisco-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+ return new Promise((ok,no)=>{const t=db.transaction('files',action==='get'?'readonly':'readwrite'),o=t.objectStore('files'),q=action==='put'?o.put(data,id):o[action](id);t.oncomplete=()=>ok(q.result);t.onabort=()=>no(t.error)})
+}
+function popup(title,text){$('headline').textContent=title;$('info').textContent=text;$('options').replaceChildren();if(!$('popup').open)$('popup').showModal()}
+function fail(e){popup('Não foi possível concluir',e.message||'Confira o arquivo e o espaço no navegador.')}
+function pick(accept,fn,camera=false){let input=$('file');input.value='';input.accept=accept;if(camera)input.setAttribute('capture','environment');else input.removeAttribute('capture');input.onchange=()=>{if(input.files[0])fn(input.files[0]).catch(fail)};$('popup').close();input.click()}
+async function showMedia(){
+ const current=++revision,owner=n
+ $('media').replaceChildren();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ for(const item of owner.files||[]){
+  let blob
+  try{blob=await dbOp('get',item.id)}catch{}
+  if(current!==revision)return
+  let box=document.createElement('figure');$('media').append(box)
+  if(blob){
+   const photo=blob.type.startsWith('image/'),el=document.createElement(photo?'img':'audio')
+   el.src=URL.createObjectURL(blob);urls.push(el.src);box.append(el)
+   if(photo){el.alt='Foto da nota';el.tabIndex=0;el.onclick=()=>{$('preview').querySelector('img').src=el.src;$('preview').showModal()};el.onkeydown=e=>{if(e.key==='Enter')el.click()}}
+   else{el.controls=true;el.preload='metadata'}
+  }else box.textContent='Anexo indisponível'
+  let del=document.createElement('button');del.textContent='Remover anexo';box.append(del);del.onclick=async()=>{if(!confirm('Remover este anexo?'))return;const prev=owner.files;owner.files=prev.filter(f=>f!==item);if(save()){showMedia();await dbOp('delete',item.id).catch(()=>{})}else owner.files=prev}
+ }
+}
+async function attach(blob,owner=n){
+ if(!mime.test(blob.type)||!blob.size)throw Error('Escolha uma imagem JPG, PNG, GIF ou WebP ou um áudio MP3, M4A, AAC, WAV, OGG, FLAC ou WebM.')
+ owner.files??=[]
+ if(owner.files.length>=12||blob.size+owner.files.reduce((a,f)=>a+f.size,0)>LIMIT)throw Error('Cada nota comporta até 12 anexos e 12 MB ao todo.')
+ const id=crypto.randomUUID();await dbOp('put',id,blob)
+ owner.files.push({id,size:blob.size})
+ if(notes.includes(owner)){if(!save()){owner.files.pop();await dbOp('delete',id);throw Error('Não foi possível salvar o anexo.')}if(owner===n){await showMedia();$('media').scrollIntoView({block:'nearest'})}}
+}
+$('photo').onclick=()=>{popup('Foto na anotação','No celular, use a câmera ou escolha uma imagem. No computador, também dá para usar a webcam. Até 12 MB por nota.');button('Tirar foto','options',takePhoto);button('Escolher imagem','options',()=>pick('image/*',attach))}
+$('music').onclick=()=>pick('audio/*',attach)
+function encode(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>ok(r.result);r.readAsDataURL(blob)})}
+$('share').onclick=async()=>{
+ const owner=n
+ popup('Compartilhar cópia','Preparando a nota…')
+ try{
+ const files=[]
+ for(const f of owner.files||[]){let blob=await dbOp('get',f.id);if(!blob)throw Error('Há um anexo indisponível nesta nota.');files.push(await encode(blob))}
+ const file=new File([JSON.stringify({version:1,note:{...owner,files}})],'nota.rabisco.json',{type:'application/json'})
+ if(file.size>24*1024*1024)throw Error('Nota grande demais para enviar.')
+ popup('Compartilhar cópia','Esta cópia inclui texto, desenho, adesivos e todos os anexos. Envie o arquivo a quem quiser. No Rabisco, a pessoa escolhe “Abrir nota recebida”. Alterações futuras ficam separadas.')
+ if(navigator.canShare?.({files:[file]}))button('Enviar','options',async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')$('info').textContent='Use Baixar cópia e envie o arquivo pelo aplicativo que preferir.'}})
+ button('Baixar cópia','options',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}).className='primary'
+ }catch(e){fail(e)}
+}
+$('import').onclick=()=>pick('.json,application/json',async file=>{
+ const bad=()=>{throw Error('Selecione uma cópia válida exportada pelo Rabisco.')}
+ if(file.size>24*1024*1024)bad()
+ let parsed;try{parsed=JSON.parse(await file.text())}catch{bad()}
+ const v=parsed?.note,hex=c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)
+ if(parsed?.version!==1||!v||typeof v.title!=='string'||typeof v.body!=='string'||!hex(v.ink)||!colors.includes(v.paper)||!Array.isArray(v.marks)||!Array.isArray(v.files)||v.files.length>12||v.marks.length>10000)bad()
+ let owner=blank(v.title.slice(0,56),v.body,v.paper)
+ if(![...$('font').options].some(o=>o.value===v.font)||![18,22,26,30].includes(Number(v.size)))bad()
+ owner.font=v.font;owner.size=Number(v.size);owner.ink=v.ink
+ owner.marks=v.marks.map(m=>{
+ if(m&&typeof m.t==='string'&&m.t.length<=16&&Number.isFinite(m.x)&&Number.isFinite(m.y))return {t:m.t,x:m.x,y:m.y}
+ if(m&&typeof m.d==='string'&&/^[MLlQC0-9 .,-]+$/.test(m.d)&&hex(m.c))return {d:m.d,c:m.c}
+ bad()})
+ try{
+ for(let data of v.files){
+ if(typeof data!=='string')bad()
+ const parts=data.split(',');const type=parts[0].slice(5,-7)
+ if(parts.length!==2||!mime.test(type)||parts[0]!=='data:'+type+';base64')bad()
+ const raw=atob(parts[1]),bytes=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+ await attach(new Blob([bytes],{type}),owner)
+ }
+ notes.unshift(owner);if(!save()){notes.shift();throw Error('Sem espaço para a nota.')}
+ }catch(e){for(let f of owner.files||[])await dbOp('delete',f.id).catch(()=>{});throw e}
+ n=owner;render()
+})
+
+render()
+let stream
+function stopCamera(){stream?.getTracks().forEach(t=>t.stop());stream=null}
+$('popup').addEventListener('close',stopCamera)
+window.addEventListener('pagehide',stopCamera)
+async function takePhoto(){
+ if(!navigator.mediaDevices?.getUserMedia)return pick('image/*',attach,true)
+ popup('Tirar foto','Permita o acesso à câmera para ver a prévia.')
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false})
+ if(!$('popup').open){stopCamera();return}
+ const v=document.createElement('video');v.style.width='100%';v.playsInline=true;v.muted=true;v.srcObject=stream;$('options').append(v);await v.play()
+ $('info').textContent='Confira o enquadramento antes de capturar.'
+ button('Capturar foto','options',()=>{if(!v.videoWidth)return;let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const owner=n;stopCamera();$('popup').close();c.toBlob(blob=>attach(blob,owner).catch(fail),'image/jpeg',.88)}).className='primary'
+ }catch{stopCamera();if($('popup').open){popup('Câmera indisponível','Confira a permissão da câmera ou escolha uma foto do aparelho.');button('Escolher imagem','options',()=>pick('image/*',attach))}}
+}
 </script></html>
